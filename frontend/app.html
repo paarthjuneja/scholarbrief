@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarBrief — Research Dashboard</title>
+  <meta name="description" content="Upload papers and start your agentic research analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    /* Minimal placeholder styles until Chunk 2 */
+    .placeholder-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-6);
+      text-align: center;
+    }
+    .placeholder-screen h1 {
+      font-family: var(--font-mono);
+      font-size: var(--text-2xl);
+      color: var(--text-0);
+    }
+    .placeholder-screen p {
+      color: var(--text-2);
+      max-width: 400px;
+    }
+    .loading-ring {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--border-2);
+      border-top-color: var(--amber);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="placeholder-screen">
+    <div class="loading-ring"></div>
+    <h1>[ScholarBrief]</h1>
+    <p>Dashboard is being built — Chunk 2 incoming.</p>
+    <a href="index.html" class="btn btn-ghost">← Back to landing</a>
+  </div>
+</body>
+</html>

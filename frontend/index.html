@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarBrief — Agentic Research Intelligence</title>
+  <meta name="description" content="A multi-agent AI system that transforms how researchers interact with academic literature. Extract insights, validate claims, and generate reports — autonomously." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo" id="nav-logo">
+      <span class="nav-logo-bracket">[</span>
+      <span class="nav-logo-text">ScholarBrief</span>
+      <span class="nav-logo-bracket">]</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#features">Features</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <span class="nav-status">
+        <span class="nav-status-dot" id="status-dot"></span>
+        <span class="nav-status-text mono text-xs text-muted" id="status-text">system ready</span>
+      </span>
+      <a href="app.html" class="btn btn-primary" id="nav-cta">Start Research</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+
+  <!-- Grid background -->
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <!-- Scan line effect -->
+  <div class="hero-scan" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+
+      <!-- Label -->
+      <div class="hero-label reveal" id="hero-label">
+        <span class="label label-amber">
+          <span class="label-dot"></span>
+          Agentic AI Track
+        </span>
+        <span class="hero-label-sep">—</span>
+        <span class="mono text-xs text-muted">7 specialized agents</span>
+      </div>
+
+      <!-- Main heading -->
+      <h1 class="hero-title reveal reveal-delay-1" id="hero-title">
+        Research at<br/>
+        <span class="hero-title-accent" id="hero-typewriter">the speed of<br/>thought.</span>
+      </h1>
+
+      <!-- Subtext -->
+      <p class="hero-sub reveal reveal-delay-2" id="hero-sub">
+        Upload research PDFs. Watch a team of specialized AI agents extract knowledge,
+        validate claims against live literature, build semantic knowledge graphs, and
+        deliver polished insights — autonomously.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-actions reveal reveal-delay-3" id="hero-actions">
+        <a href="app.html" class="btn btn-primary" id="hero-cta-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Start analyzing papers
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost" id="hero-cta-secondary">See how it works</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats reveal reveal-delay-4" id="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value mono">7</span>
+          <span class="hero-stat-label">AI Agents</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value mono">arXiv</span>
+          <span class="hero-stat-label">Live Search</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value mono">∞</span>
+          <span class="hero-stat-label">Papers</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value mono">Real-time</span>
+          <span class="hero-stat-label">Agent Thoughts</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visualization — animated agent network -->
+    <div class="hero-visual reveal reveal-delay-2" id="hero-visual" aria-hidden="true">
+      <div class="agent-network">
+        <svg id="network-svg" viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Edges (drawn first, behind nodes) -->
+          <g id="network-edges">
+            <!-- Orchestrator → Document -->
+            <line class="edge" x1="220" y1="80" x2="120" y2="165" />
+            <!-- Orchestrator → Literature -->
+            <line class="edge" x1="220" y1="80" x2="320" y2="165" />
+            <!-- Orchestrator → Graph -->
+            <line class="edge" x1="220" y1="80" x2="220" y2="175" />
+            <!-- Document → Insight -->
+            <line class="edge" x1="120" y1="195" x2="140" y2="265" />
+            <!-- Literature → Insight -->
+            <line class="edge" x1="320" y1="195" x2="300" y2="265" />
+            <!-- Graph → Insight -->
+            <line class="edge" x1="220" y1="205" x2="220" y2="255" />
+            <!-- Insight → Reviewer -->
+            <line class="edge" x1="220" y1="295" x2="140" y2="345" />
+            <!-- Insight → Report -->
+            <line class="edge" x1="220" y1="295" x2="310" y2="345" />
+          </g>
+
+          <!-- Nodes -->
+          <g id="network-nodes">
+            <!-- Orchestrator (center top) -->
+            <g class="agent-node" id="node-orchestrator" style="--delay: 0ms">
+              <rect x="170" y="52" width="100" height="36" rx="3"/>
+              <text x="220" y="74">Orchestrator</text>
+            </g>
+
+            <!-- Document -->
+            <g class="agent-node" id="node-document" style="--delay: 150ms">
+              <rect x="68" y="165" width="104" height="36" rx="3"/>
+              <text x="120" y="187">Document</text>
+            </g>
+
+            <!-- Literature -->
+            <g class="agent-node" id="node-literature" style="--delay: 300ms">
+              <rect x="266" y="165" width="108" height="36" rx="3"/>
+              <text x="320" y="187">Literature</text>
+            </g>
+
+            <!-- Graph -->
+            <g class="agent-node" id="node-graph" style="--delay: 200ms">
+              <rect x="172" y="175" width="96" height="36" rx="3"/>
+              <text x="220" y="197">Kn. Graph</text>
+            </g>
+
+            <!-- Insight -->
+            <g class="agent-node agent-node--accent" id="node-insight" style="--delay: 500ms">
+              <rect x="165" y="255" width="110" height="36" rx="3"/>
+              <text x="220" y="277">Insight + Gaps</text>
+            </g>
+
+            <!-- Reviewer -->
+            <g class="agent-node" id="node-reviewer" style="--delay: 650ms">
+              <rect x="78" y="330" width="100" height="36" rx="3"/>
+              <text x="128" y="352">Reviewer</text>
+            </g>
+
+            <!-- Report -->
+            <g class="agent-node" id="node-report" style="--delay: 700ms">
+              <rect x="258" y="330" width="100" height="36" rx="3"/>
+              <text x="308" y="352">Report</text>
+            </g>
+          </g>
+
+          <!-- Animated signal pulses -->
+          <g id="network-pulses">
+            <circle class="pulse-dot" r="4">
+              <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.5s">
+                <mpath href="#path-orch-doc"/>
+              </animateMotion>
+            </circle>
+            <circle class="pulse-dot" r="4">
+              <animateMotion dur="2.5s" repeatCount="indefinite" begin="1.1s">
+                <mpath href="#path-orch-lit"/>
+              </animateMotion>
+            </circle>
+            <circle class="pulse-dot" r="4">
+              <animateMotion dur="2s" repeatCount="indefinite" begin="1.8s">
+                <mpath href="#path-doc-ins"/>
+              </animateMotion>
+            </circle>
+            <circle class="pulse-dot" r="4">
+              <animateMotion dur="1.8s" repeatCount="indefinite" begin="2.4s">
+                <mpath href="#path-ins-rep"/>
+              </animateMotion>
+            </circle>
+          </g>
+
+          <!-- Hidden paths for animateMotion -->
+          <defs>
+            <path id="path-orch-doc" d="M220,80 L120,165"/>
+            <path id="path-orch-lit" d="M220,80 L320,165"/>
+            <path id="path-doc-ins" d="M120,195 L140,265"/>
+            <path id="path-ins-rep" d="M220,295 L310,345"/>
+          </defs>
+        </svg>
+
+        <!-- Live agent label cycling -->
+        <div class="agent-live-label" id="agent-live-label">
+          <span class="mono text-xs text-amber" id="agent-live-text">orchestrator.plan()</span>
+          <span class="cursor-blink">▊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="mono text-xs text-muted">scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════════════════ -->
+<section class="section how" id="how-it-works">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="label label-amber mono text-xs">Process</span>
+      <h2 class="section-title">From PDF to insight <br/>in minutes.</h2>
+      <p class="section-sub">A coordinated pipeline of specialized agents, each with a precise role.</p>
+    </div>
+
+    <div class="pipeline-steps">
+
+      <div class="pipeline-step reveal" id="step-1">
+        <div class="step-number mono">01</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="12" height="16" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 8h4M7 11h4M7 14h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15 7l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>Upload</h3>
+          <p>Drag in one or more research PDFs, or paste an arXiv link. The system handles the rest.</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+      </div>
+
+      <div class="pipeline-step reveal reveal-delay-1" id="step-2">
+        <div class="step-number mono">02</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="5" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="19" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="5" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="19" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="7" y1="7" x2="10" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="17" y1="7" x2="14" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="7" y1="17" x2="10" y2="14" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="17" y1="17" x2="14" y2="14" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>Orchestrate</h3>
+          <p>The Planner decomposes your query. Agents run in optimal order, writing to shared memory.</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+      </div>
+
+      <div class="pipeline-step reveal reveal-delay-2" id="step-3">
+        <div class="step-number mono">03</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 3H5a2 2 0 00-2 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M9 21H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15 3h4a2 2 0 012 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15 21h4a2 2 0 002-2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>Analyze</h3>
+          <p>Agents extract entities, search arXiv, build the knowledge graph, and detect contradictions.</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+      </div>
+
+      <div class="pipeline-step reveal reveal-delay-3" id="step-4">
+        <div class="step-number mono">04</div>
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>Report</h3>
+          <p>Get a polished executive summary, comparison tables, peer review, and future directions.</p>
+        </div>
+      </div>
+
+    </div><!-- end pipeline-steps -->
+
+    <!-- Live terminal preview -->
+    <div class="terminal-preview reveal" id="terminal-preview">
+      <div class="terminal-bar">
+        <div class="terminal-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="terminal-title mono text-xs text-muted">agent.log — live output</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-line">
+          <span class="t-dim">[00:00.12]</span>
+          <span class="t-agent t-amber">orchestrator</span>
+          <span class="t-msg">Decomposing query: "Compare attention mechanisms in these 4 papers"</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:00.31]</span>
+          <span class="t-agent">document</span>
+          <span class="t-msg">Reading "Attention Is All You Need" — extracting claims...</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:01.44]</span>
+          <span class="t-agent">document</span>
+          <span class="t-msg">Found 12 key claims, 3 datasets, metric: BLEU score</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:02.11]</span>
+          <span class="t-agent t-green">literature</span>
+          <span class="t-msg">Searching arXiv for "transformer attention self-attention"...</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:03.08]</span>
+          <span class="t-agent t-green">literature</span>
+          <span class="t-msg">Found 47 citing papers — 3 report contradicting results on WMT14</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:04.22]</span>
+          <span class="t-agent t-blue">graph</span>
+          <span class="t-msg">Building knowledge graph — 24 nodes, 38 edges</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:05.90]</span>
+          <span class="t-agent t-amber">insight</span>
+          <span class="t-msg">⚠ Gap detected: No multilingual evaluation across any paper</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:07.14]</span>
+          <span class="t-agent t-amber">insight</span>
+          <span class="t-msg">Trend: All 4 papers assume fixed-length positional encoding</span>
+        </div>
+        <div class="terminal-line">
+          <span class="t-dim">[00:08.33]</span>
+          <span class="t-agent">reviewer</span>
+          <span class="t-msg">Simulating NeurIPS review: Weak Accept — missing ablation on head count</span>
+        </div>
+        <div class="terminal-line blink-line">
+          <span class="t-dim">[00:09.01]</span>
+          <span class="t-agent t-green">report</span>
+          <span class="t-msg">Generating executive summary and comparison table...</span>
+          <span class="cursor-blink">▊</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     AGENTS
+════════════════════════════════════════════════════════ -->
+<section class="section agents-section" id="agents">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="label label-amber mono text-xs">The Team</span>
+      <h2 class="section-title">Seven agents.<br/>One mission.</h2>
+      <p class="section-sub">Each agent specializes in a distinct task and shares knowledge through a central memory store.</p>
+    </div>
+
+    <div class="agents-grid">
+
+      <div class="agent-card reveal" id="acard-orchestrator" data-agent="orchestrator">
+        <div class="agent-card-header">
+          <div class="agent-icon agent-icon--primary">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="4" cy="4" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="16" cy="4" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="4" cy="16" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="16" cy="16" r="1.5" stroke="currentColor" stroke-width="1.3"/>
+              <line x1="5.5" y1="5.5" x2="8.5" y2="8.5" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="14.5" y1="5.5" x2="11.5" y2="8.5" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="5.5" y1="14.5" x2="8.5" y2="11.5" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="14.5" y1="14.5" x2="11.5" y2="11.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">01</span>
+        </div>
+        <h3 class="agent-card-title">Orchestrator</h3>
+        <p class="agent-card-desc">The brain. Decomposes your query into a task list, coordinates agents in optimal order, and manages shared memory.</p>
+        <ul class="agent-card-tags">
+          <li>Task decomposition</li>
+          <li>Pipeline management</li>
+          <li>State coordination</li>
+        </ul>
+      </div>
+
+      <div class="agent-card reveal reveal-delay-1" id="acard-document" data-agent="document">
+        <div class="agent-card-header">
+          <div class="agent-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="2" width="10" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6 6h4M6 9h4M6 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M13 7l4 3-4 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">02</span>
+        </div>
+        <h3 class="agent-card-title">Document Intelligence</h3>
+        <p class="agent-card-desc">Uses Gemini's native PDF understanding to extract structured research entities — no chunking, reads diagrams too.</p>
+        <ul class="agent-card-tags">
+          <li>Claims extraction</li>
+          <li>Dataset detection</li>
+          <li>Metric parsing</li>
+          <li>Limitation mining</li>
+        </ul>
+      </div>
+
+      <div class="agent-card reveal reveal-delay-2" id="acard-literature" data-agent="literature">
+        <div class="agent-card-header">
+          <div class="agent-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M6 8h4M8 6v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">03</span>
+        </div>
+        <h3 class="agent-card-title">Literature Agent</h3>
+        <p class="agent-card-desc">Searches arXiv and Semantic Scholar in real-time. Verifies "state-of-the-art" claims. Finds newer competing work.</p>
+        <ul class="agent-card-tags">
+          <li>arXiv search</li>
+          <li>SOTA validation</li>
+          <li>Citation chains</li>
+        </ul>
+      </div>
+
+      <div class="agent-card reveal reveal-delay-3" id="acard-graph" data-agent="graph">
+        <div class="agent-card-header">
+          <div class="agent-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="4" r="2" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="3" cy="14" r="2" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="17" cy="14" r="2" stroke="currentColor" stroke-width="1.3"/>
+              <line x1="10" y1="6" x2="4" y2="12" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="10" y1="6" x2="16" y2="12" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="5" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">04</span>
+        </div>
+        <h3 class="agent-card-title">Knowledge Graph</h3>
+        <p class="agent-card-desc">Builds an interactive entity-relationship graph. Papers, methods, datasets, and authors become explorable nodes.</p>
+        <ul class="agent-card-tags">
+          <li>Entity relationships</li>
+          <li>D3.js visualization</li>
+          <li>Semantic search</li>
+        </ul>
+      </div>
+
+      <div class="agent-card agent-card--featured reveal" id="acard-insight" data-agent="insight">
+        <div class="agent-card-header">
+          <div class="agent-icon agent-icon--primary">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">05 · Core</span>
+        </div>
+        <h3 class="agent-card-title">Insight & Gap Analysis</h3>
+        <p class="agent-card-desc">The most valuable agent. Detects research trends, open gaps, recurring assumptions, and direct contradictions across papers.</p>
+        <ul class="agent-card-tags">
+          <li>Trend detection</li>
+          <li>Gap analysis</li>
+          <li>Contradiction detection</li>
+          <li>Future directions</li>
+        </ul>
+      </div>
+
+      <div class="agent-card reveal reveal-delay-1" id="acard-reviewer" data-agent="reviewer">
+        <div class="agent-card-header">
+          <div class="agent-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="4" width="16" height="13" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 9l3 3 7-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">06</span>
+        </div>
+        <h3 class="agent-card-title">Reviewer Agent</h3>
+        <p class="agent-card-desc">Simulates a NeurIPS/ICML-style peer review. Generates strengths, weaknesses, reviewer questions, and a recommendation.</p>
+        <ul class="agent-card-tags">
+          <li>Strengths & weaknesses</li>
+          <li>Accept / Reject</li>
+          <li>Reviewer questions</li>
+        </ul>
+      </div>
+
+      <div class="agent-card reveal reveal-delay-2" id="acard-report" data-agent="report">
+        <div class="agent-card-header">
+          <div class="agent-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M12 2H5a1 1 0 00-1 1v14a1 1 0 001 1h10a1 1 0 001-1V7l-4-5z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 2v5h5M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="label label-amber mono text-xs">07</span>
+        </div>
+        <h3 class="agent-card-title">Report Generation</h3>
+        <p class="agent-card-desc">Produces polished, exportable outputs: executive summary, themed literature review, comparison tables, and research proposals.</p>
+        <ul class="agent-card-tags">
+          <li>Executive summary</li>
+          <li>Comparison tables</li>
+          <li>Markdown / PDF export</li>
+        </ul>
+      </div>
+
+    </div><!-- end agents-grid -->
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FEATURES BENTO GRID
+════════════════════════════════════════════════════════ -->
+<section class="section features-section" id="features">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="label label-amber mono text-xs">Capabilities</span>
+      <h2 class="section-title">Built different.</h2>
+    </div>
+
+    <div class="bento-grid">
+
+      <div class="bento-card bento-wide reveal" id="feat-realtime">
+        <div class="bento-label mono text-xs text-muted">Real-time visibility</div>
+        <h3>Watch agents think.</h3>
+        <p>Every agent broadcasts its thoughts as it works. A live terminal stream shows you exactly what each agent is doing, in real time.</p>
+        <div class="bento-visual bento-terminal-mini">
+          <div class="tm-line"><span class="t-amber">→</span> document extracting claims from §3.2</div>
+          <div class="tm-line"><span class="t-green">→</span> literature querying Semantic Scholar</div>
+          <div class="tm-line"><span class="t-amber">→</span> graph: new edge: BERT improves NER<span class="cursor-blink">▊</span></div>
+        </div>
+      </div>
+
+      <div class="bento-card reveal reveal-delay-1" id="feat-graph">
+        <div class="bento-label mono text-xs text-muted">Knowledge Graph</div>
+        <h3>See the connections.</h3>
+        <p>Papers, methods, and datasets become interactive nodes. Click to explore relationships.</p>
+        <div class="bento-visual bento-graph-mini" aria-hidden="true">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <line x1="80" y1="30" x2="30" y2="80" stroke="#2A2A3E" stroke-width="1"/>
+            <line x1="80" y1="30" x2="130" y2="80" stroke="#2A2A3E" stroke-width="1"/>
+            <line x1="30" y1="80" x2="80" y2="100" stroke="#2A2A3E" stroke-width="1"/>
+            <line x1="130" y1="80" x2="80" y2="100" stroke="#2A2A3E" stroke-width="1"/>
+            <circle cx="80" cy="30" r="8" fill="#C8A96E" opacity="0.9"/>
+            <circle cx="30" cy="80" r="6" fill="#1A1A28" stroke="#2A2A3E" stroke-width="1.5"/>
+            <circle cx="130" cy="80" r="6" fill="#1A1A28" stroke="#2A2A3E" stroke-width="1.5"/>
+            <circle cx="80" cy="100" r="5" fill="#1A1A28" stroke="#6EC89E" stroke-width="1.5"/>
+            <text x="80" y="18" text-anchor="middle" fill="#C8A96E" font-size="7" font-family="IBM Plex Mono">BERT</text>
+            <text x="18" y="84" fill="#C4C0B8" font-size="6" font-family="IBM Plex Mono">NER</text>
+            <text x="118" y="84" fill="#C4C0B8" font-size="6" font-family="IBM Plex Mono">QA</text>
+            <text x="80" y="114" text-anchor="middle" fill="#6EC89E" font-size="6" font-family="IBM Plex Mono">CoNLL-03</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="bento-card reveal reveal-delay-2" id="feat-sota">
+        <div class="bento-label mono text-xs text-muted">SOTA Validation</div>
+        <h3>Is it still<br/>state-of-the-art?</h3>
+        <p>The Literature Agent checks arXiv for newer work that may have surpassed the claims in your paper.</p>
+      </div>
+
+      <div class="bento-card reveal reveal-delay-1" id="feat-memory">
+        <div class="bento-label mono text-xs text-muted">Shared Memory</div>
+        <h3>Agents that remember.</h3>
+        <p>All agents write to a central memory store. No redundant work, no lost context — every insight builds on the last.</p>
+        <div class="memory-schema">
+          <div class="schema-row"><span class="mono text-xs text-amber">session</span><span class="mono text-xs text-muted">→ papers[] → extractions{}</span></div>
+          <div class="schema-row"><span class="mono text-xs text-amber">graph</span><span class="mono text-xs text-muted">→ nodes[] → edges[]</span></div>
+          <div class="schema-row"><span class="mono text-xs text-amber">insights</span><span class="mono text-xs text-muted">→ trends[] → gaps[]</span></div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-wide reveal" id="feat-export">
+        <div class="bento-label mono text-xs text-muted">Output</div>
+        <h3>Research-ready outputs.</h3>
+        <p>Download your results as Markdown or PDF — formatted and ready to share.</p>
+        <div class="export-tabs">
+          <div class="export-tab export-tab--active">Executive Summary</div>
+          <div class="export-tab">Literature Review</div>
+          <div class="export-tab">Comparison Table</div>
+          <div class="export-tab">Research Proposal</div>
+        </div>
+      </div>
+
+    </div><!-- end bento-grid -->
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CTA FOOTER SECTION
+════════════════════════════════════════════════════════ -->
+<section class="section cta-section" id="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-corner cta-corner-tl" aria-hidden="true"></div>
+      <div class="cta-corner cta-corner-tr" aria-hidden="true"></div>
+      <div class="cta-corner cta-corner-bl" aria-hidden="true"></div>
+      <div class="cta-corner cta-corner-br" aria-hidden="true"></div>
+      <span class="label label-amber mono text-xs">Ready?</span>
+      <h2 class="cta-title">Stop skimming.<br/>Start understanding.</h2>
+      <p class="cta-sub">Upload your first paper and watch the agents work.</p>
+      <div class="cta-actions">
+        <a href="app.html" class="btn btn-primary" id="cta-main">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Open ScholarBrief
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="mono text-xs text-muted">ScholarBrief © 2025 — Agentic AI Track</span>
+    <span class="mono text-xs text-muted">Built with Gemini + FastAPI + D3.js</span>
+  </div>
+</footer>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

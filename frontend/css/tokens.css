@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════
+   ScholarBrief — Design Tokens
+   "Academic Noir" — inspired by scientific instruments & journals
+   No gradients. Sharp. Precise. Purposeful.
+═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Color System ─────────────────────────────────────── */
+  --bg-0:       #08080D;   /* deepest bg — behind everything */
+  --bg-1:       #0D0D14;   /* primary background */
+  --bg-2:       #12121C;   /* card / panel background */
+  --bg-3:       #1A1A28;   /* elevated element */
+  --bg-4:       #222233;   /* hover state */
+
+  --border-0:   #1E1E2E;   /* subtle border */
+  --border-1:   #2A2A3E;   /* default border */
+  --border-2:   #3A3A55;   /* active border */
+
+  --text-0:     #F0EDE6;   /* primary text — warm parchment, not pure white */
+  --text-1:     #C4C0B8;   /* secondary text */
+  --text-2:     #8A8880;   /* muted text */
+  --text-3:     #4A4845;   /* disabled text */
+
+  --amber:      #C8A96E;   /* primary accent — amber/gold */
+  --amber-dim:  #A08850;   /* dimmed amber */
+  --amber-glow: rgba(200, 169, 110, 0.12);  /* ambient glow */
+
+  --green:      #6EC89E;   /* success / positive */
+  --red:        #C86E6E;   /* error / negative */
+  --blue:       #6E9EC8;   /* info */
+
+  /* ── Typography ───────────────────────────────────────── */
+  --font-sans:  'Inter', system-ui, sans-serif;
+  --font-mono:  'IBM Plex Mono', 'Courier New', monospace;
+
+  --text-xs:    0.75rem;   /* 12px */
+  --text-sm:    0.875rem;  /* 14px */
+  --text-base:  1rem;      /* 16px */
+  --text-md:    1.125rem;  /* 18px */
+  --text-lg:    1.25rem;   /* 20px */
+  --text-xl:    1.5rem;    /* 24px */
+  --text-2xl:   2rem;      /* 32px */
+  --text-3xl:   2.75rem;   /* 44px */
+  --text-4xl:   3.75rem;   /* 60px */
+  --text-5xl:   5rem;      /* 80px */
+
+  /* ── Spacing ──────────────────────────────────────────── */
+  --sp-1:   0.25rem;
+  --sp-2:   0.5rem;
+  --sp-3:   0.75rem;
+  --sp-4:   1rem;
+  --sp-6:   1.5rem;
+  --sp-8:   2rem;
+  --sp-10:  2.5rem;
+  --sp-12:  3rem;
+  --sp-16:  4rem;
+  --sp-20:  5rem;
+  --sp-24:  6rem;
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --max-w:   1200px;
+  --radius:  4px;     /* sharp — minimal rounding */
+  --radius-sm: 2px;
+
+  /* ── Transitions ──────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:  cubic-bezier(0.4, 0, 1, 1);
+  --t-fast:   120ms;
+  --t-mid:    250ms;
+  --t-slow:   500ms;
+}
