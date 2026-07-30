@@ -61,6 +61,10 @@ class AnalyzeRequest(BaseModel):
     query: str = "Analyze these papers and extract key insights."
     agents: list[str] = ["document", "literature", "graph", "insight", "flashcard", "reviewer", "report"]
 
+class DebateRequest(BaseModel):
+    session_id: str
+    topic: str
+
 
 # ─── Routes ──────────────────────────────────────────────────────────────────
 
@@ -177,8 +181,20 @@ async def start_analysis(session_id: str, req: AnalyzeRequest):
     # Launch orchestration as a background task
     orchestrator = Orchestrator(session_id=session_id, store=store)
     asyncio.create_task(orchestrator.run(query=req.query, agents=req.agents))
+    return {"status": "started"}
 
-    return {"status": "started", "session_id": session_id}
+@app.post("/api/sessions/{session_id}/debate")
+async def start_debate(session_id: str, req: DebateRequest):
+    """Kick off an interactive debate over a specific claim."""
+    if not store.session_exists(session_id):
+        raise HTTPException(status_code=404, detail="Session not found")
+        
+    from agents.debate_agent import DebateOrchestrator
+    debate_agent = DebateOrchestrator(session_id=session_id, store=store)
+    
+    # Launch debate as a background task so it can stream via WebSockets
+    asyncio.create_task(debate_agent.run(topic=req.topic))
+    return {"status": "debate_started"}
 
 
 @app.get("/api/sessions/{session_id}/state")

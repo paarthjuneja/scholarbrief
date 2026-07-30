@@ -146,6 +146,9 @@
         <button class="results-tab" id="tab-review" data-tab="review" role="tab" aria-selected="false">
           Peer Review
         </button>
+        <button class="results-tab" id="tab-war-room" data-tab="war-room" role="tab" aria-selected="false">
+          War Room
+        </button>
         <button class="results-tab" id="tab-report" data-tab="report" role="tab" aria-selected="false">
           Report
         </button>
@@ -208,6 +211,17 @@
             <p class="mono text-xs text-muted">Reviewer agent runs after extraction.</p>
           </div>
           <div class="reviews-list" id="reviews-list" hidden></div>
+        </div>
+
+        <!-- War Room tab -->
+        <div class="tab-content" id="content-war-room">
+          <div class="tab-placeholder" id="war-room-placeholder">
+            <p class="mono text-xs text-muted">Select "Debate This" on a critique in the Peer Review tab to start.</p>
+          </div>
+          <div class="war-room-container" id="war-room-container" hidden>
+            <h2 class="mono text-sm text-muted" style="margin-bottom: var(--sp-4);">Debating: <span id="debate-topic" class="text-0"></span></h2>
+            <div class="chat-container" id="chat-container"></div>
+          </div>
         </div>
 
         <!-- Report tab -->

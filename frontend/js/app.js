@@ -168,6 +168,18 @@ function handleAgentEvent(event) {
       // Fetch full state for insights / review / report
       fetchAndRenderFullState();
       break;
+
+    case 'debate_start':
+      addDebateMessage(agent);
+      break;
+
+    case 'debate_chunk':
+      appendDebateChunk(agent, data?.text || '');
+      break;
+
+    case 'debate_end':
+      finishDebateMessage(agent);
+      break;
   }
 }
 
@@ -575,12 +587,20 @@ function renderReviews(reviews) {
         ${review.weaknesses?.length ? `
           <div>
             <div class="review-section-label">Weaknesses</div>
-            <div class="review-points">${review.weaknesses.map(w => `<div class="review-point">${escHtml(w)}</div>`).join('')}</div>
+            <div class="review-points">${review.weaknesses.map(w => `
+              <div class="review-point">
+                ${escHtml(w)}
+                <button class="btn btn-ghost btn-sm" style="margin-left:8px; padding:2px 6px; font-size:10px; height:auto; color:var(--amber);" onclick="startDebate('${escHtml(w).replace(/'/g, "\\'")}')">Debate This</button>
+              </div>`).join('')}</div>
           </div>` : ''}
         ${review.questions?.length ? `
           <div>
             <div class="review-section-label">Questions for Authors</div>
-            <div class="review-points">${review.questions.map(q => `<div class="review-point">${escHtml(q)}</div>`).join('')}</div>
+            <div class="review-points">${review.questions.map(q => `
+              <div class="review-point">
+                ${escHtml(q)}
+                <button class="btn btn-ghost btn-sm" style="margin-left:8px; padding:2px 6px; font-size:10px; height:auto; color:var(--amber);" onclick="startDebate('${escHtml(q).replace(/'/g, "\\'")}')">Debate This</button>
+              </div>`).join('')}</div>
           </div>` : ''}
       </div>
     `;
@@ -638,6 +658,64 @@ $('fc-next')?.addEventListener('click', () => {
     updateFlashcardUI();
   }
 });
+
+// ─── Render: War Room Debate ──────────────────────────────────────────────────
+let activeDebateBubble = null;
+
+window.startDebate = async function(topic) {
+  // Switch to war room tab
+  switchTab('war-room');
+  $('war-room-placeholder').hidden = true;
+  $('war-room-container').hidden = false;
+  $('debate-topic').textContent = topic;
+  $('chat-container').innerHTML = '';
+  
+  try {
+    await fetch(`${API}/api/sessions/${state.sessionId}/debate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: state.sessionId, topic: topic }),
+    });
+  } catch (e) {
+    showToast('Failed to start debate: ' + e.message, 'error');
+  }
+};
+
+function addDebateMessage(agent) {
+  const container = $('chat-container');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = `chat-msg chat-msg-${agent}`;
+  
+  msgDiv.innerHTML = `
+    <div class="chat-agent-name">${agent === 'reviewer' ? 'Reviewer 2' : 'Document Agent'}</div>
+    <div class="chat-bubble">
+      <span class="chat-text"></span>
+      <span class="typing-indicator"></span>
+    </div>
+  `;
+  
+  container.appendChild(msgDiv);
+  container.scrollTop = container.scrollHeight;
+  activeDebateBubble = msgDiv.querySelector('.chat-text');
+}
+
+function appendDebateChunk(agent, text) {
+  if (activeDebateBubble) {
+    activeDebateBubble.textContent += text;
+    const container = $('chat-container');
+    container.scrollTop = container.scrollHeight;
+  }
+}
+
+function finishDebateMessage(agent) {
+  if (activeDebateBubble) {
+    const indicator = activeDebateBubble.nextElementSibling;
+    if (indicator && indicator.classList.contains('typing-indicator')) {
+      indicator.remove();
+    }
+    activeDebateBubble = null;
+  }
+}
 
 // ─── Render: Report ───────────────────────────────────────────────────────────
 function renderReport(report) {
