@@ -808,3 +808,103 @@ function showToast(message, type = 'info') {
 document.querySelectorAll('.tab-content').forEach(c => {
   c.style.display = c.classList.contains('tab-content--active') ? 'flex' : 'none';
 });
+
+// ─── Chat / RAG ───────────────────────────────────────────────────────────────
+let chatHistory = [];
+let currentGraphNodeId = null;
+
+const chatFab = $('chat-fab');
+const chatDrawer = $('chat-drawer');
+const chatCloseBtn = $('chat-close-btn');
+const chatInput = $('rag-input');
+const chatSendBtn = $('rag-send-btn');
+const chatBody = $('rag-chat-body');
+
+chatFab?.addEventListener('click', () => {
+  chatDrawer.classList.add('open');
+  chatInput.focus();
+});
+
+chatCloseBtn?.addEventListener('click', () => {
+  chatDrawer.classList.remove('open');
+});
+
+// Global hook for graph.js to trigger Graph-driven context
+window.openGraphChat = function(nodeId, nodeLabel) {
+  currentGraphNodeId = nodeId;
+  chatDrawer.classList.add('open');
+  chatInput.value = `Tell me about ${nodeLabel}`;
+  chatInput.focus();
+};
+
+async function sendChatMessage() {
+  const text = chatInput.value.trim();
+  if (!text) return;
+  
+  // Append user message
+  chatHistory.push({ role: 'user', content: text });
+  appendChatMsg('user', text);
+  chatInput.value = '';
+  
+  // Create empty bot bubble for streaming
+  const botBubble = appendChatMsg('bot', '');
+  
+  try {
+    const res = await fetch(`${API}/api/sessions/${state.sessionId}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: text,
+        node_id: currentGraphNodeId,
+        history: chatHistory.slice(0, -1) // Exclude the query we just added
+      }),
+    });
+    
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let fullResponse = '';
+    
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      
+      const chunk = decoder.decode(value, { stream: true });
+      const lines = chunk.split('\n');
+      
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          try {
+            const data = JSON.parse(line.substring(6));
+            if (data.text) {
+              fullResponse += data.text;
+              botBubble.textContent = fullResponse;
+              chatBody.scrollTop = chatBody.scrollHeight;
+            } else if (data.error) {
+              botBubble.textContent = 'Error: ' + data.error;
+            }
+          } catch(e) {}
+        }
+      }
+    }
+    
+    chatHistory.push({ role: 'model', content: fullResponse });
+    currentGraphNodeId = null; // reset context after first question
+    
+  } catch (e) {
+    botBubble.textContent = 'Failed to fetch response.';
+  }
+}
+
+function appendChatMsg(role, text) {
+  const msg = document.createElement('div');
+  msg.className = `rag-msg rag-${role}`;
+  msg.innerHTML = `<div class="rag-bubble">${escHtml(text)}</div>`;
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return msg.querySelector('.rag-bubble');
+}
+
+chatSendBtn?.addEventListener('click', sendChatMessage);
+chatInput?.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') sendChatMessage();
+});

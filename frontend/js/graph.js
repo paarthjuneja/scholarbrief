@@ -67,6 +67,12 @@ function renderGraph(graphData) {
       .join('circle')
       .attr('r', d => d.group === 'paper' ? 12 : 8)
       .attr('fill', d => colorScale[d.group] || colorScale.unknown)
+      .style('cursor', 'pointer')
+      .on('click', (event, d) => {
+        if (window.openGraphChat) {
+          window.openGraphChat(d.id, d.label);
+        }
+      })
       .call(drag(simulation));
   
     // Add titles

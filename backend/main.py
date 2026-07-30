@@ -61,9 +61,16 @@ class AnalyzeRequest(BaseModel):
     query: str = "Analyze these papers and extract key insights."
     agents: list[str] = ["document", "literature", "graph", "insight", "flashcard", "reviewer", "report"]
 
+from typing import Optional
+
 class DebateRequest(BaseModel):
     session_id: str
     topic: str
+
+class ChatRequest(BaseModel):
+    query: str
+    node_id: Optional[str] = None
+    history: list[dict] = []
 
 
 # ─── Routes ──────────────────────────────────────────────────────────────────
@@ -195,6 +202,22 @@ async def start_debate(session_id: str, req: DebateRequest):
     # Launch debate as a background task so it can stream via WebSockets
     asyncio.create_task(debate_agent.run(topic=req.topic))
     return {"status": "debate_started"}
+
+from fastapi.responses import StreamingResponse
+
+@app.post("/api/sessions/{session_id}/chat")
+async def chat(session_id: str, req: ChatRequest):
+    """SSE endpoint for RAG chat."""
+    if not store.session_exists(session_id):
+        raise HTTPException(status_code=404, detail="Session not found")
+        
+    from agents.rag_agent import RagAgent
+    rag = RagAgent(session_id=session_id, store=store)
+    
+    return StreamingResponse(
+        rag.chat_stream(query=req.query, history=req.history, node_id=req.node_id),
+        media_type="text/event-stream"
+    )
 
 
 @app.get("/api/sessions/{session_id}/state")

@@ -245,6 +245,28 @@
 
 </div><!-- end app-layout -->
 
+<!-- Chat FAB -->
+<button class="chat-fab" id="chat-fab" aria-label="Open Chat">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</button>
+
+<!-- Chat Drawer -->
+<div class="chat-drawer" id="chat-drawer">
+  <div class="chat-drawer-header">
+    <h3 class="text-md">Graph-Driven RAG</h3>
+    <button class="btn btn-ghost btn-sm" id="chat-close-btn">×</button>
+  </div>
+  <div class="chat-drawer-body" id="rag-chat-body">
+    <div class="rag-msg rag-bot">
+      <div class="rag-bubble">Hi! Ask me anything about the papers, or click a node in the Knowledge Graph for specific context.</div>
+    </div>
+  </div>
+  <div class="chat-drawer-input">
+    <input type="text" id="rag-input" placeholder="Ask a question..." autocomplete="off">
+    <button class="btn btn-primary btn-sm" id="rag-send-btn">Send</button>
+  </div>
+</div>
+
 <script src="https://d3js.org/d3.v7.min.js"></script>
 <script src="js/graph.js"></script>
 <script src="js/app.js"></script>
