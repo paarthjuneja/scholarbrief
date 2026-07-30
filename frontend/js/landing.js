@@ -116,17 +116,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const lines = terminalBody.querySelectorAll('.terminal-line');
     lines.forEach((line, i) => {
       line.style.animationDelay = `${i * 120}ms`;
-      line.style.opacity = '0';
     });
 
     const termObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          lines.forEach((line, i) => {
-            setTimeout(() => {
-              line.style.opacity = '1';
-            }, i * 120);
-          });
+          lines.forEach(line => line.classList.add('animate'));
           termObserver.unobserve(entry.target);
         }
       });

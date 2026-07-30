@@ -7,6 +7,7 @@ No chunking — Gemini reads the whole paper including figures, tables, equation
 
 import json
 import asyncio
+from pathlib import Path
 
 from google.genai import types
 from agents.base import BaseAgent

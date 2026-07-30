@@ -306,7 +306,7 @@
 /* Live agent label */
 .agent-live-label {
   position: absolute;
-  bottom: 0;
+  bottom: -40px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -519,6 +519,10 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: 1.6;
+  opacity: 0;
+}
+
+.terminal-line.animate {
   animation: fadeInLeft 0.3s var(--ease-out) both;
 }
 
@@ -658,6 +662,10 @@
 
 .bento-wide {
   grid-column: span 2;
+}
+
+.bento-full {
+  grid-column: span 3;
 }
 
 .bento-label {
