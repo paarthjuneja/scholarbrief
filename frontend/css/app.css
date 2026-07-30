@@ -808,6 +808,77 @@
 }
 
 /* ════════════════════════════════════════
+   FLASHCARDS
+════════════════════════════════════════ */
+
+.flashcards-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-6);
+  height: 100%;
+  padding: var(--sp-8);
+}
+
+.flashcard-deck {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 3/2;
+  perspective: 1000px;
+}
+
+.flashcard {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border-radius: var(--radius);
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  padding: var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--border-1);
+}
+
+.flashcard-front {
+  background: var(--bg-2);
+  color: var(--text-0);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.flashcard-back {
+  background: var(--bg-3);
+  color: var(--amber);
+  transform: rotateY(180deg);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.flashcard-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+}
+
+/* ════════════════════════════════════════
    REPORT
 ════════════════════════════════════════ */
 

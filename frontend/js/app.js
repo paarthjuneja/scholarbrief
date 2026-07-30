@@ -352,6 +352,7 @@ async function fetchAndRenderFullState() {
       $('badge-graph').hidden = false;
     }
     if (data.insights) renderInsights(data.insights);
+    if (data.flashcards?.length) renderFlashcards(data.flashcards);
     if (data.reviews?.length) renderReviews(data.reviews);
     if (data.report?.executive_summary) renderReport(data.report);
   } catch (_) {}
@@ -586,6 +587,57 @@ function renderReviews(reviews) {
     list.appendChild(card);
   });
 }
+
+// ─── Render: Flashcards ───────────────────────────────────────────────────────
+let currentFlashcardIndex = 0;
+let currentFlashcards = [];
+
+function renderFlashcards(flashcards) {
+  $('flashcards-placeholder').hidden = true;
+  $('flashcards-container').hidden = false;
+  
+  currentFlashcards = flashcards;
+  currentFlashcardIndex = 0;
+  updateFlashcardUI();
+  
+  $('badge-flashcards').textContent = flashcards.length;
+  $('badge-flashcards').hidden = false;
+}
+
+function updateFlashcardUI() {
+  if (!currentFlashcards.length) return;
+  
+  const deck = $('flashcard-deck');
+  const card = currentFlashcards[currentFlashcardIndex];
+  
+  deck.innerHTML = `
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-face flashcard-front">
+        <div>${escHtml(card.front)}</div>
+        <div class="mono text-xs text-muted" style="position: absolute; bottom: 20px;">Click to flip</div>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <div>${escHtml(card.back)}</div>
+      </div>
+    </div>
+  `;
+  
+  $('fc-counter').textContent = `${currentFlashcardIndex + 1} / ${currentFlashcards.length}`;
+}
+
+$('fc-prev')?.addEventListener('click', () => {
+  if (currentFlashcardIndex > 0) {
+    currentFlashcardIndex--;
+    updateFlashcardUI();
+  }
+});
+
+$('fc-next')?.addEventListener('click', () => {
+  if (currentFlashcardIndex < currentFlashcards.length - 1) {
+    currentFlashcardIndex++;
+    updateFlashcardUI();
+  }
+});
 
 // ─── Render: Report ───────────────────────────────────────────────────────────
 function renderReport(report) {

@@ -139,6 +139,10 @@
         <button class="results-tab" id="tab-insights" data-tab="insights" role="tab" aria-selected="false">
           Insights &amp; Gaps
         </button>
+        <button class="results-tab" id="tab-flashcards" data-tab="flashcards" role="tab" aria-selected="false">
+          Flashcards
+          <span class="tab-badge" id="badge-flashcards" hidden>0</span>
+        </button>
         <button class="results-tab" id="tab-review" data-tab="review" role="tab" aria-selected="false">
           Peer Review
         </button>
@@ -181,6 +185,21 @@
             <p class="mono text-xs text-muted">Insight agent runs after extraction.</p>
           </div>
           <div class="insights-content" id="insights-content" hidden></div>
+        </div>
+
+        <!-- Flashcards tab -->
+        <div class="tab-content" id="content-flashcards">
+          <div class="tab-placeholder" id="flashcards-placeholder">
+            <p class="mono text-xs text-muted">Flashcards generate after insights.</p>
+          </div>
+          <div class="flashcards-container" id="flashcards-container" hidden>
+            <div class="flashcard-deck" id="flashcard-deck"></div>
+            <div class="flashcard-controls">
+              <button class="btn btn-ghost btn-sm" id="fc-prev">← Prev</button>
+              <span class="mono text-xs text-muted" id="fc-counter">0 / 0</span>
+              <button class="btn btn-ghost btn-sm" id="fc-next">Next →</button>
+            </div>
+          </div>
         </div>
 
         <!-- Review tab -->

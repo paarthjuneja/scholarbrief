@@ -59,7 +59,7 @@ class SessionCreateResponse(BaseModel):
 class AnalyzeRequest(BaseModel):
     session_id: str
     query: str = "Analyze these papers and extract key insights."
-    agents: list[str] = ["document", "literature", "graph", "insight", "reviewer", "report"]
+    agents: list[str] = ["document", "literature", "graph", "insight", "flashcard", "reviewer", "report"]
 
 
 # ─── Routes ──────────────────────────────────────────────────────────────────

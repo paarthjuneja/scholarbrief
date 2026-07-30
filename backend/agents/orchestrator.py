@@ -19,6 +19,7 @@ class Orchestrator:
         "literature",
         "graph",
         "insight",
+        "flashcard",
         "reviewer",
         "report",
     ]
@@ -43,6 +44,7 @@ class Orchestrator:
         from agents.literature_agent import LiteratureAgent
         from agents.graph_agent import KnowledgeGraphAgent
         from agents.insight_agent import InsightAgent
+        from agents.flashcard_agent import FlashcardAgent
         from agents.reviewer_agent import ReviewerAgent
         from agents.report_agent import ReportAgent
 
@@ -51,6 +53,7 @@ class Orchestrator:
             "literature": LiteratureAgent,
             "graph": KnowledgeGraphAgent,
             "insight": InsightAgent,
+            "flashcard": FlashcardAgent,
             "reviewer": ReviewerAgent,
             "report": ReportAgent,
         }
