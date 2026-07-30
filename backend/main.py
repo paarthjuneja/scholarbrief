@@ -114,6 +114,56 @@ async def upload_paper(session_id: str, file: UploadFile = File(...)):
     }
 
 
+class ArxivRequest(BaseModel):
+    session_id: str
+    arxiv_url: str  # e.g. "https://arxiv.org/abs/2301.07041" or just "2301.07041"
+
+
+@app.post("/api/sessions/{session_id}/arxiv")
+async def add_arxiv_paper(session_id: str, req: ArxivRequest):
+    """Download a paper from arXiv by URL or ID and add it to the session."""
+    import re, urllib.request
+
+    if not store.session_exists(session_id):
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    # Parse arXiv ID from URL or bare ID
+    raw = req.arxiv_url.strip()
+    match = re.search(r"(\d{4}\.\d{4,5}(v\d+)?)", raw)
+    if not match:
+        raise HTTPException(status_code=400, detail="Could not parse arXiv ID from input")
+
+    arxiv_id = match.group(1)
+    pdf_url = f"https://arxiv.org/pdf/{arxiv_id}"
+    filename = f"{arxiv_id}.pdf"
+
+    session_dir = Path(settings.upload_dir) / session_id
+    session_dir.mkdir(parents=True, exist_ok=True)
+    file_path = session_dir / filename
+
+    try:
+        urllib.request.urlretrieve(pdf_url, file_path)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Failed to download from arXiv: {e}")
+
+    size = file_path.stat().st_size
+    if size > settings.max_upload_mb * 1024 * 1024:
+        file_path.unlink()
+        raise HTTPException(status_code=413, detail="Paper too large")
+
+    paper_id = str(uuid.uuid4())
+    store.add_paper(session_id, {
+        "id": paper_id,
+        "filename": filename,
+        "path": str(file_path),
+        "status": "uploaded",
+        "source": "arxiv",
+        "arxiv_id": arxiv_id,
+    })
+
+    return {"paper_id": paper_id, "filename": filename, "arxiv_id": arxiv_id, "size_bytes": size}
+
+
 @app.post("/api/sessions/{session_id}/analyze")
 async def start_analysis(session_id: str, req: AnalyzeRequest):
     """Kick off the agent orchestration pipeline (non-blocking)."""

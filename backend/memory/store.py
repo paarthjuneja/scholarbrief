@@ -44,6 +44,11 @@ class SessionStore:
     def get_state(self, session_id: str) -> dict:
         return self._sessions.get(session_id, {})
 
+    def update_state(self, session_id: str, updates: dict) -> None:
+        """Update multiple fields in the session state at once."""
+        if session_id in self._sessions:
+            self._sessions[session_id].update(updates)
+
     # ─── Papers ──────────────────────────────────────────────────────────
 
     def add_paper(self, session_id: str, paper: dict) -> None:

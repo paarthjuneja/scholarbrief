@@ -4,49 +4,216 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ScholarBrief — Research Dashboard</title>
-  <meta name="description" content="Upload papers and start your agentic research analysis." />
+  <meta name="description" content="Multi-agent research paper intelligence dashboard." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/app.css" />
-  <style>
-    /* Minimal placeholder styles until Chunk 2 */
-    .placeholder-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: var(--sp-6);
-      text-align: center;
-    }
-    .placeholder-screen h1 {
-      font-family: var(--font-mono);
-      font-size: var(--text-2xl);
-      color: var(--text-0);
-    }
-    .placeholder-screen p {
-      color: var(--text-2);
-      max-width: 400px;
-    }
-    .loading-ring {
-      width: 48px;
-      height: 48px;
-      border: 2px solid var(--border-2);
-      border-top-color: var(--amber);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-  </style>
 </head>
-<body>
-  <div class="placeholder-screen">
-    <div class="loading-ring"></div>
-    <h1>[ScholarBrief]</h1>
-    <p>Dashboard is being built — Chunk 2 incoming.</p>
-    <a href="index.html" class="btn btn-ghost">← Back to landing</a>
+<body class="app-body">
+
+<!-- ════════════════════════════════════════
+     APP NAV
+════════════════════════════════════════ -->
+<nav class="app-nav" id="app-nav">
+  <div class="app-nav-left">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-bracket">[</span>
+      <span class="nav-logo-text">ScholarBrief</span>
+      <span class="nav-logo-bracket">]</span>
+    </a>
+    <div class="app-nav-sep"></div>
+    <span class="app-session-id mono text-xs text-muted" id="session-display">initializing...</span>
   </div>
+  <div class="app-nav-right">
+    <div class="ws-status" id="ws-status">
+      <span class="ws-dot" id="ws-dot"></span>
+      <span class="mono text-xs" id="ws-label">connecting</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="new-session-btn">New Session</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     MAIN LAYOUT
+════════════════════════════════════════ -->
+<div class="app-layout" id="app-layout">
+
+  <!-- ── UPLOAD STATE (shown when no papers) ── -->
+  <div class="upload-screen" id="upload-screen">
+    <div class="upload-center">
+      <div class="upload-label mono text-xs text-amber uppercase" style="letter-spacing:0.1em">Document Intelligence Agent</div>
+      <h1 class="upload-title">Drop your papers.</h1>
+      <p class="upload-sub">PDF files or an arXiv link — the agents will handle the rest.</p>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Upload PDF files">
+        <div class="drop-zone-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="4" width="20" height="28" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 4v8h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 16h8M12 20h8M12 24h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M28 26v10M24 32l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="drop-zone-text">Drag &amp; drop PDF files here</p>
+        <p class="drop-zone-sub mono text-xs text-muted">or click to browse</p>
+        <input type="file" id="file-input" accept=".pdf" multiple hidden />
+      </div>
+
+      <!-- arXiv input -->
+      <div class="arxiv-input-wrap">
+        <div class="arxiv-divider"><span class="mono text-xs text-muted">or paste arXiv URL</span></div>
+        <div class="arxiv-input-row">
+          <input
+            type="text"
+            id="arxiv-input"
+            class="arxiv-input mono"
+            placeholder="https://arxiv.org/abs/2301.07041"
+            aria-label="arXiv URL or ID"
+          />
+          <button class="btn btn-ghost btn-sm" id="arxiv-btn">Fetch PDF</button>
+        </div>
+      </div>
+
+      <!-- Upload queue (populated by JS) -->
+      <div class="upload-queue" id="upload-queue" hidden></div>
+
+      <!-- Analyze button (shown when files are ready) -->
+      <div class="upload-actions" id="upload-actions" hidden>
+        <button class="btn btn-primary" id="analyze-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Run Analysis
+        </button>
+        <span class="mono text-xs text-muted" id="paper-count-label">0 papers ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ANALYSIS STATE (shown when running / done) ── -->
+  <div class="analysis-layout" id="analysis-layout" hidden>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Papers list -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span class="mono text-xs uppercase text-muted" style="letter-spacing:0.08em">Papers</span>
+          <button class="add-more-btn mono text-xs text-amber" id="add-more-btn">+ Add more</button>
+        </div>
+        <div class="papers-list" id="papers-list"></div>
+      </div>
+
+      <!-- Agent stream -->
+      <div class="sidebar-section sidebar-stream-section">
+        <div class="sidebar-section-header">
+          <span class="mono text-xs uppercase text-muted" style="letter-spacing:0.08em">Agent Log</span>
+          <span class="stream-live-badge" id="stream-badge">
+            <span class="ws-dot ws-dot--green"></span>
+            <span class="mono text-xs text-muted">live</span>
+          </span>
+        </div>
+        <div class="agent-stream" id="agent-stream">
+          <div class="stream-empty mono text-xs text-muted">Waiting for agents...</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN RESULTS PANEL -->
+    <main class="results-panel" id="results-panel">
+
+      <!-- Tab bar -->
+      <div class="results-tabs" id="results-tabs" role="tablist">
+        <button class="results-tab results-tab--active" id="tab-extraction" data-tab="extraction" role="tab" aria-selected="true">
+          Extraction
+        </button>
+        <button class="results-tab" id="tab-graph" data-tab="graph" role="tab" aria-selected="false">
+          Knowledge Graph
+          <span class="tab-badge" id="badge-graph" hidden>0</span>
+        </button>
+        <button class="results-tab" id="tab-insights" data-tab="insights" role="tab" aria-selected="false">
+          Insights &amp; Gaps
+        </button>
+        <button class="results-tab" id="tab-review" data-tab="review" role="tab" aria-selected="false">
+          Peer Review
+        </button>
+        <button class="results-tab" id="tab-report" data-tab="report" role="tab" aria-selected="false">
+          Report
+        </button>
+      </div>
+
+      <!-- Tab contents -->
+      <div class="results-body" id="results-body">
+
+        <!-- Extraction tab -->
+        <div class="tab-content tab-content--active" id="content-extraction">
+          <div class="tab-placeholder" id="extraction-placeholder">
+            <div class="placeholder-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="2" width="16" height="22" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 2v8h8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 12h8M8 16h8M8 20h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="6" fill="var(--bg-2)" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M24 21v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="mono text-xs text-muted">Document agent is reading your papers...</p>
+          </div>
+          <div class="extractions-list" id="extractions-list"></div>
+        </div>
+
+        <!-- Graph tab -->
+        <div class="tab-content" id="content-graph">
+          <div class="tab-placeholder" id="graph-placeholder">
+            <p class="mono text-xs text-muted">Knowledge graph builds after extraction.</p>
+          </div>
+          <div id="graph-container" class="graph-container" hidden></div>
+        </div>
+
+        <!-- Insights tab -->
+        <div class="tab-content" id="content-insights">
+          <div class="tab-placeholder" id="insights-placeholder">
+            <p class="mono text-xs text-muted">Insight agent runs after extraction.</p>
+          </div>
+          <div class="insights-content" id="insights-content" hidden></div>
+        </div>
+
+        <!-- Review tab -->
+        <div class="tab-content" id="content-review">
+          <div class="tab-placeholder" id="review-placeholder">
+            <p class="mono text-xs text-muted">Reviewer agent runs after extraction.</p>
+          </div>
+          <div class="reviews-list" id="reviews-list" hidden></div>
+        </div>
+
+        <!-- Report tab -->
+        <div class="tab-content" id="content-report">
+          <div class="tab-placeholder" id="report-placeholder">
+            <p class="mono text-xs text-muted">Report generates last.</p>
+          </div>
+          <div class="report-content" id="report-content" hidden>
+            <div class="report-actions">
+              <button class="btn btn-ghost btn-sm" id="copy-report-btn">Copy Markdown</button>
+              <button class="btn btn-ghost btn-sm" id="download-report-btn">Download .md</button>
+            </div>
+            <div class="report-body" id="report-body"></div>
+          </div>
+        </div>
+
+      </div><!-- end results-body -->
+    </main>
+
+  </div><!-- end analysis-layout -->
+
+</div><!-- end app-layout -->
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
